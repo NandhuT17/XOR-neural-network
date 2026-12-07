@@ -31,7 +31,7 @@ def sigmoid_derivative(a) :
 for epoch in range(10000) :
     z1 = np.dot(inputs , w1) + b1
     a1 = sigmoid(z1)
-    z2 = np.dot(a1, w2 ) + b1
+    z2 = np.dot(a1, w2 ) + b2
     y_pred = sigmoid(z2)
 
     loss_func = np.mean((y_true - y_pred)**2)
@@ -40,7 +40,7 @@ for epoch in range(10000) :
     d_w2 = np.dot(a1.T,d_z2)
     d_b2 = np.sum(d_z2, axis=0, keepdims=True)
 
-    d_z1 = np.dot(d_z2, w2.T) * sigmoid_derivative(d_b2)
+    d_z1 = np.dot(d_z2, w2.T) * sigmoid_derivative(a1)
     d_w1 = np.dot(inputs.T, d_z1)
     d_b1 = np.sum(d_z1, axis=0, keepdims=True)
 
@@ -49,5 +49,5 @@ for epoch in range(10000) :
     w2 -= learning_rate * d_w2
     b2 -= learning_rate * d_b2
 
-print("LOSS", round(loss_func))
-print("Predictions : ", round(y_pred,2))
+print("LOSS", loss_func)
+print("Predictions : ", np.round(y_pred,2))
