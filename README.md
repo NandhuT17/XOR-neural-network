@@ -11,7 +11,7 @@ Main parts of Training Neural network :
 
 
 ## Installation
-\`\`\` bash
+```bash
 git repo : https://github.com/NandhuT17/XOR-neural-network.git
 cd XOR-neural-network
-\`\`\`
+```
